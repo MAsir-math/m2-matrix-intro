@@ -292,8 +292,12 @@
       lead: "求下列各題的 x 和 y。",
       given: [],
       tasks: [
-        { q: "（a）若 6[[-2, -2x], [-y, 2]][[-1], [1]]＝[[0], [10y]]，求 x 和 y。", unknowns: { x: 1, y: 3 } },
-        { q: "（b）若 [[-7, -x], [5y, -9]][[1], [5]]＝(-1/2)[[8x], [-y]]，求 x 和 y。", unknowns: { x: -7, y: 10 } },
+        { q: "（a）若 6[[-2, -2x], [-y, 2]][[-1], [1]]＝[[0], [10y]]，求 x 和 y。",
+          stemTex: "\\text{（a）若 }6\\begin{pmatrix}-2&-2x\\\\-y&2\\end{pmatrix}\\begin{pmatrix}-1\\\\1\\end{pmatrix}=\\begin{pmatrix}0\\\\10y\\end{pmatrix}\\text{，求 }x\\text{ 和 }y\\text{。}",
+          unknowns: { x: 1, y: 3 } },
+        { q: "（b）若 [[-7, -x], [5y, -9]][[1], [5]]＝(-1/2)[[8x], [-y]]，求 x 和 y。",
+          stemTex: "\\text{（b）若 }\\begin{pmatrix}-7&-x\\\\5y&-9\\end{pmatrix}\\begin{pmatrix}1\\\\5\\end{pmatrix}=-\\dfrac{1}{2}\\begin{pmatrix}8x\\\\-y\\end{pmatrix}\\text{，求 }x\\text{ 和 }y\\text{。}",
+          unknowns: { x: -7, y: 10 } },
       ],
     },
     /* ---- 冪 ---- */
@@ -468,9 +472,15 @@
       lead: "求下列各方矩陣的冪。",
       given: [],
       tasks: [
-        { q: "9. 求 [[3, 0], [0, −2]]³。", answer: [[27, 0], [0, -8]] },
-        { q: "10. 求 [[1, 0], [2, 1]]⁴。", answer: [[1, 0], [8, 1]] },
-        { q: "11. 求 [[1, 0, 0], [−1, 1, 0], [0, 1, 1]]³。", answer: [[1, 0, 0], [-3, 1, 0], [-3, 3, 1]] },
+        { q: "9. 求 [[3, 0], [0, −2]]³。",
+          stemTex: "9.\\ \\text{求 }\\begin{pmatrix}3&0\\\\0&-2\\end{pmatrix}^{3}\\text{。}",
+          answer: [[27, 0], [0, -8]] },
+        { q: "10. 求 [[1, 0], [2, 1]]⁴。",
+          stemTex: "10.\\ \\text{求 }\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}^{4}\\text{。}",
+          answer: [[1, 0], [8, 1]] },
+        { q: "11. 求 [[1, 0, 0], [−1, 1, 0], [0, 1, 1]]³。",
+          stemTex: "11.\\ \\text{求 }\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&1&1\\end{pmatrix}^{3}\\text{。}",
+          answer: [[1, 0, 0], [-3, 1, 0], [-3, 3, 1]] },
       ],
     },
     {
@@ -478,8 +488,12 @@
       lead: "根據矩陣相等的定義求未知數。",
       given: [],
       tasks: [
-        { q: "12. 若 [[6, −x], [2y, 1]][[3], [7]]＝[[2x], [7y]]，求 x 和 y。", unknowns: { x: 2, y: 7 } },
-        { q: "13. 若 [[-2, x], [9y, −5]][[-4], [2]]＝[[6x], [−6y]]，求 x 和 y。", unknowns: { x: 2, y: -1 / 3 } },
+        { q: "12. 若 [[6, −x], [2y, 1]][[3], [7]]＝[[2x], [7y]]，求 x 和 y。",
+          stemTex: "12.\\ \\text{若 }\\begin{pmatrix}6&-x\\\\2y&1\\end{pmatrix}\\begin{pmatrix}3\\\\7\\end{pmatrix}=\\begin{pmatrix}2x\\\\7y\\end{pmatrix}\\text{，求 }x\\text{ 和 }y\\text{ 的值。}",
+          unknowns: { x: 2, y: 7 } },
+        { q: "13. 若 [[-2, x], [9y, −5]][[-4], [2]]＝[[6x], [−6y]]，求 x 和 y。",
+          stemTex: "13.\\ \\text{若 }\\begin{pmatrix}-2&x\\\\9y&-5\\end{pmatrix}\\begin{pmatrix}-4\\\\2\\end{pmatrix}=\\begin{pmatrix}6x\\\\-6y\\end{pmatrix}\\text{，求 }x\\text{ 和 }y\\text{ 的值。}",
+          unknowns: { x: 2, y: -1 / 3 } },
       ],
     },
   ];
@@ -831,6 +845,22 @@
     return ITEMS.filter((it) => it.group === gid);
   }
 
+  function appendStem(box, t, L) {
+    if (t.stemTex) {
+      const p = document.createElement("p");
+      p.style.fontSize = "20px";
+      p.appendChild(L.texSpan(t.stemTex, true));
+      if (p.firstChild && p.firstChild.setAttribute) p.firstChild.setAttribute("data-display", "1");
+      box.appendChild(p);
+      return;
+    }
+    if (typeof t.q === "string" && t.q.trim() !== "") {
+      const h = document.createElement("h3");
+      h.textContent = t.q.replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, "($1/$2)");
+      box.appendChild(h);
+    }
+  }
+
   function renderItem(stage, item) {
     const L = ui();
     const title = document.createElement("p");
@@ -878,7 +908,18 @@
     }
     stage.appendChild(actions);
 
-    if (!opsState.revealed) {
+    const showStemOnly = !opsState.revealed;
+    if (showStemOnly) {
+      const hasStem = item.tasks.some((t) => t.stemTex);
+      if (hasStem) {
+        item.tasks.forEach((t) => {
+          if (!t.stemTex && !(typeof t.q === "string" && t.q.trim() !== "")) return;
+          const box = document.createElement("div");
+          box.className = "task";
+          appendStem(box, t, L);
+          stage.appendChild(box);
+        });
+      }
       const p = document.createElement("p");
       p.className = "muted";
       p.textContent = "先讓學生動手算，再揭曉答案。";
@@ -888,7 +929,9 @@
     item.tasks.forEach((t) => {
       const box = document.createElement("div");
       box.className = "feedback ok task";
-      if (typeof t.q === "string" && t.q.trim() !== "") {
+      if (t.stemTex) {
+        appendStem(box, t, L);
+      } else if (typeof t.q === "string" && t.q.trim() !== "") {
         const h = document.createElement("h3");
         h.textContent = t.q.replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, "($1/$2)");
         box.appendChild(h);

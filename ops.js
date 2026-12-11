@@ -888,9 +888,11 @@
     item.tasks.forEach((t) => {
       const box = document.createElement("div");
       box.className = "feedback ok task";
-      const h = document.createElement("h3");
-      h.textContent = t.q.replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, "($1/$2)");
-      box.appendChild(h);
+      if (typeof t.q === "string" && t.q.trim() !== "") {
+        const h = document.createElement("h3");
+        h.textContent = t.q.replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, "($1/$2)");
+        box.appendChild(h);
+      }
       if (t.undefined) {
         const u = document.createElement("p");
         u.className = "undef";
@@ -990,13 +992,16 @@
     renderGroupBar();
     const stage = L.els.stage;
     stage.innerHTML = "";
-    if (opsState.group === "ops" || opsState.item === "ops") {
-      renderPlayground(stage);
-    } else {
-      const item = ITEMS.find((it) => it.id === opsState.item) || itemsInGroup(opsState.group)[0];
-      if (item) renderItem(stage, item);
+    try {
+      if (opsState.group === "ops" || opsState.item === "ops") {
+        renderPlayground(stage);
+      } else {
+        const item = ITEMS.find((it) => it.id === opsState.item) || itemsInGroup(opsState.group)[0];
+        if (item) renderItem(stage, item);
+      }
+    } finally {
+      L.typeset(document);
     }
-    L.typeset(document);
   }
 
   function sync() {

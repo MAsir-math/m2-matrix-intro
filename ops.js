@@ -303,48 +303,75 @@
     /* ---- 冪 ---- */
     {
       id: "ex11.10", hash: "ex11.10", group: "power", title: "例 11.10", tag: "矩陣的冪",
-      lead: "設 A 如下，及 B＝I−2A，其中 I 是 2×2 單位矩陣。(a) 求 B；(b) 證明 AB＝BA。",
+      lead: "設 A 如下，及 B＝I−2A，其中 I 是 2×2 單位矩陣。(a) 求 B；(b) 證明 AB＝BA；(c) 由此，證明 (A＋2B)(A−2B)＝A²−4B²。",
       given: [{ name: "A", matrix: [[2, 1], [0, -1]] }],
       tasks: [
         { q: "（a）求 B＝I−2A。", answer: [[-3, -2], [0, 3]] },
         { q: "（b）AB 與 BA。", answer: [[-6, -1], [0, -3]], note: "AB＝BA＝[[-6, -1], [0, -3]]，所以 AB＝BA。" },
+        { q: "（c）由此，證明 (A＋2B)(A−2B)＝A²−4B²。",
+          stepsTex: [
+            "(A+2B)(A-2B)=(A+2B)A-(A+2B)(2B)",
+            "=AA+2BA-2AB-4BB",
+            "=A^2+2AB-2AB-4B^2 \\quad\\text{（由 (b)，}AB=BA\\text{）}",
+            "=A^2-4B^2",
+          ] },
       ],
-      notes: "一般來說，若 AB≠BA，則 (A＋B)²≠A²＋2AB＋B²。本例 AB＝BA，故可用這個交換關係化簡 (A＋2B)(A−2B)＝A²−4B²。數學歸納法證明不必在本頁展開。",
+      notes: "一般來說，若 AB≠BA，則 (A＋B)²≠A²＋2AB＋B²。本例 AB＝BA，故可用這個交換關係化簡 (A＋2B)(A−2B)＝A²−4B²。",
+
     },
     {
       id: "qp11.10", hash: "qp11.10", group: "power", title: "課堂練習 11.10", tag: "矩陣的冪",
-      lead: "設 A 如下，及 B＝3I＋A，其中 I 是 2×2 單位矩陣。(a) 求 B；(b) 驗證 AB＝BA。",
+      lead: "設 A 如下，及 B＝3I＋A，其中 I 是 2×2 單位矩陣。(a) 求 B；(b) 證明 AB＝BA；(c) 由此，證明 (A＋3B)²＝A²＋6AB＋9B²。",
       given: [{ name: "A", matrix: [[0, -4], [1, -2]] }],
       tasks: [
         { q: "（a）求 B＝3I＋A。", answer: [[3, -4], [1, 1]] },
-        { q: "（b）求 AB 及 BA。", answer: [[-4, -4], [1, -6]], note: "AB＝BA＝[[-4, -4], [1, -6]]。" },
+        { q: "（b）求 AB 及 BA。", answer: [[-4, -4], [1, -6]], note: "AB＝BA＝[[-4, -4], [1, -6]]，所以 AB＝BA。" },
+        { q: "（c）由此，證明 (A＋3B)²＝A²＋6AB＋9B²。",
+          stepsTex: [
+            "(A+3B)^2=(A+3B)(A+3B)",
+            "=A(A+3B)+3B(A+3B)",
+            "=AA+3AB+3BA+9BB",
+            "=A^2+3AB+3AB+9B^2 \\quad\\text{（由 (b)，}AB=BA\\text{）}",
+            "=A^2+6AB+9B^2",
+          ] },
       ],
     },
     {
       id: "ex11.11", hash: "ex11.11", group: "power", title: "例 11.11", tag: "方矩陣的冪",
-      lead: "設 B 如下。(a) 書上用數學歸納法證明對所有正整數 n，Bⁿ 如下式（證明留在課堂板書，本頁只引用結果）；(b) 由此計算 B⁷−4B⁵。",
+      lead: "設 B 如下。(a) 以數學歸納法，證明對所有正整數 n，Bⁿ 如下式；(b) 由此，計算 B⁷−4B⁵。",
       given: [
         { name: "B", matrix: [[2, 0, 0], [0, 1, 0], [0, 0, -1]] },
         { name: "B^n", matrix: [["2^n", 0, 0], [0, 1, 0], [0, 0, "(-1)^n"]] },
       ],
       tasks: [
-        { q: "（b）求 B⁷−4B⁵。", answer: [[0, 0, 0], [0, -3, 0], [0, 0, 3]],
+        { q: "（a）以數學歸納法，證明對所有正整數 n，Bⁿ 如下式。", text: "數學歸納法的證明留在課堂板書。" },
+        { q: "（b）由此，計算 B⁷−4B⁵。", answer: [[0, 0, 0], [0, -3, 0], [0, 0, 3]],
           steps: ["B⁷＝[[128, 0, 0], [0, 1, 0], [0, 0, −1]]，4B⁵＝[[128, 0, 0], [0, 4, 0], [0, 0, −4]]。"] },
       ],
     },
     {
       id: "qp11.11", hash: "qp11.11", group: "power", title: "課堂練習 11.11", tag: "方矩陣的冪",
-      lead: "設 A 如下。書上要求用數學歸納法證明 Aⁿ 的公式（證明留在課堂板書）。本頁計算 (b) A⁹＋2A⁴。",
-      given: [{ name: "A", matrix: [[1, 0, 0], [0, -1, 0], [2, 0, 1]] }],
+      lead: "設 A 如下。(a) 以數學歸納法，證明對所有正整數 n，Aⁿ 如下式；(b) 由此，計算 A⁹＋2A⁴。",
+      given: [
+        { name: "A", matrix: [[1, 0, 0], [0, -1, 0], [2, 0, 1]] },
+        { name: "A^n", matrix: [[1, 0, 0], [0, "(-1)^n", 0], ["2n", 0, 1]] },
+      ],
       tasks: [
-        { q: "已知 Aⁿ＝[[1, 0, 0], [0, (−1)ⁿ, 0], [2n, 0, 1]]。求 A⁹＋2A⁴。", answer: [[3, 0, 0], [0, 1, 0], [34, 0, 3]] },
+        { q: "（a）以數學歸納法，證明對所有正整數 n，Aⁿ 如下式。", text: "數學歸納法的證明留在課堂板書。" },
+        { q: "（b）由此，計算 A⁹＋2A⁴。", answer: [[3, 0, 0], [0, 1, 0], [34, 0, 3]] },
       ],
     },
     {
       id: "extra11.11", hash: "extra11.11", group: "power", title: "附加例題 11.11", tag: "方矩陣的冪",
-      lead: "設 A 如下。已知對所有正整數 n，Aⁿ＝[[2ⁿ, 0, 2ⁿ−1], [0, (−3)ⁿ, 0], [0, 0, 1]]。求 A⁸−9A⁶。",
-      given: [{ name: "A", matrix: [[2, 0, 1], [0, -3, 0], [0, 0, 1]] }],
-      tasks: [{ q: "求 A⁸−9A⁶。", answer: [[-320, 0, -312], [0, 0, 0], [0, 0, -8]] }],
+      lead: "設 A 如下。(a) 以數學歸納法，證明對所有正整數 n，Aⁿ 如下式；(b) 由此，計算 A⁸−9A⁶。",
+      given: [
+        { name: "A", matrix: [[2, 0, 1], [0, -3, 0], [0, 0, 1]] },
+        { name: "A^n", matrix: [["2^n", 0, "2^n-1"], [0, "(-3)^n", 0], [0, 0, 1]] },
+      ],
+      tasks: [
+        { q: "（a）以數學歸納法，證明對所有正整數 n，Aⁿ 如下式。", text: "數學歸納法的證明留在課堂板書。" },
+        { q: "（b）由此，計算 A⁸−9A⁶。", answer: [[-320, 0, -312], [0, 0, 0], [0, 0, -8]] },
+      ],
     },
     /* ---- 練習 11A 程度 1 ---- */
     {
@@ -965,6 +992,18 @@
           n.textContent = t.note;
           box.appendChild(n);
         }
+      }
+      if (t.stepsTex) {
+        const lines = document.createElement("div");
+        lines.className = "proof-lines";
+        t.stepsTex.forEach((s) => {
+          const p = document.createElement("p");
+          p.style.margin = "4px 0";
+          p.style.fontSize = "19px";
+          p.appendChild(L.texSpan(s, true));
+          lines.appendChild(p);
+        });
+        box.appendChild(lines);
       }
       if (t.steps) {
         const ul = document.createElement("ul");
